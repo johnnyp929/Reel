@@ -46,16 +46,26 @@ lower than the original. Reel Pro isn't on sale yet.
 
 ## Updates
 
-In Reel, open **Settings → About → Check for updates**. In Build 28, the button
-is directly in **Settings**, and version 1.0 appears as Build 100. Confirm the
-download, wait for verification, close Reel and run the saved installer. Choose
-**Update** to keep using the existing installation. Settings live in your Windows profile.
+From version 1.1, Reel tells you when a new version is out. Choose **Update now**
+in the sidebar or in **Settings → About**. Reel downloads the update, checks it,
+closes, installs it and opens again. Your clips, settings and Pro access stay. If
+the update can't be installed, Reel goes back to the version you had.
+
+Windows may ask you to confirm the update, because Reel is unsigned. If you say
+no, nothing changes. If Reel is in a folder that needs administrator rights, it
+offers to save the installer so you can run it yourself.
+
+To get 1.1 from version 1.0, open **Settings → About → Check for updates**, save
+the installer, close Reel and run it. In Build 28, the button is directly in
+**Settings**, and version 1.1 appears as Build 110.
 
 ## Privacy
 
-Your library and preferences stay on your PC. Reel only checks for updates when
-you ask. Checking contacts GitHub, which receives your IP address. Reel sends no
-library paths or videos with the check. Sharing a clip is a separate action.
+Your library and preferences stay on your PC. Reel checks for updates at most
+once a day when it opens, and when you ask. Turn off the daily check in
+**Settings → About**. Checking and downloading contact GitHub, which receives
+your IP address. Reel sends no library paths or videos with the check. Sharing a
+clip is a separate action.
 
 [Third-party licenses and sources](THIRD-PARTY.md)
 
