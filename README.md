@@ -61,4 +61,4 @@ library paths or videos with the check. Sharing a clip is a separate action.
 
 ---
 
-**Reel was built entirely with OpenAI Codex.**
+**Reel was built entirely with Codex and Claude.**
