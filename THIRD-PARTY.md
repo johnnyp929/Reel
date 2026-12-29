@@ -24,9 +24,10 @@ SHA-256 of that archive:
 
 ## Source code
 
-Reel 1.0 and 1.1 include the same FFmpeg files. These archives are attached to
-both the [Reel 1.1 release](https://github.com/johnnyp929/Reel/releases/tag/v110)
-and the [Reel 1.0 release](https://github.com/johnnyp929/Reel/releases/tag/v100):
+Reel 1.0, 1.1 and 1.2 include the same FFmpeg files. These archives are attached to the
+[1.2](https://github.com/johnnyp929/Reel/releases/tag/v120),
+[1.1](https://github.com/johnnyp929/Reel/releases/tag/v110) and
+[1.0](https://github.com/johnnyp929/Reel/releases/tag/v100) releases:
 
 - `ffmpeg-aa9f7a5289-source.tar.gz`: FFmpeg at commit
   [aa9f7a5289](https://github.com/FFmpeg/FFmpeg/commit/aa9f7a5289e6f597d472ac07999080a699975ce7)
