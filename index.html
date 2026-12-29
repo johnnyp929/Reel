@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel: cut gaming clips without losing quality</title>
+<meta name="description" content="Reel sorts your gaming clips by game and trims them without re-encoding. Free for Windows 10 and 11.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reel: cut gaming clips without losing quality">
+<meta property="og:description" content="Sort your gaming clips by game and trim them without re-encoding. Free for Windows 10 and 11.">
+<meta property="og:image" content="https://reelpc.vercel.app/assets/ace-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#88c5ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%2388c5ff' d='M8 49 228 7l9 43L17 92ZM16 100h225v110a27 27 0 0 1-27 27H43a27 27 0 0 1-27-27Z'/%3E%3Cpath fill='%2317191d' d='m36 44 27-5 37 37-28 5ZM98 32l28-5 36 37-27 5ZM161 20l28-5 36 37-27 5ZM105 141l64 36-64 36Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#101215;--deep:#17191d;--panel:#1a1d21;--field:#282c32;--line:#30353c;--text:#f1f4f3;--dim:#a5afba;--acc:#88c5ff;--or:#ffae68;--bl:#7ed35e;--pk:#eb91dc;--ye:#e9dc64;--vi:#af9cff;
+--ease:cubic-bezier(.2,.8,.2,1);--head:Gabarito,"Segoe UI",system-ui,sans-serif;--g:max(16px,4vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.55 "Instrument Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,table{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-family:var(--head);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px);font-weight:700}
+h3{font-size:clamp(23px,2.4vw,30px);font-weight:600;line-height:1.12}
+a{color:inherit}button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+.nb{white-space:nowrap}canvas{display:block}svg{display:block;flex:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--g)}
+.lede{color:var(--dim);max-width:56ch;font-size:clamp(17px,1.5vw,19px);text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+
+/* The page is the logo: a striped arm, then the blue board */
+.arm{height:clamp(30px,4.4vw,60px);background:repeating-linear-gradient(48deg,var(--acc) 0 clamp(26px,3.6vw,52px),var(--deep) 0 clamp(52px,7.2vw,104px));transform-origin:0 100%;margin-bottom:clamp(5px,.7vw,9px);animation:clap .85s both}
+@keyframes clap{0%{transform:rotate(-7deg)}45%{transform:rotate(-7deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}68%{transform:none}80%{transform:rotate(-.7deg)}100%{transform:none}}
+.board{background:var(--acc);color:var(--deep);border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px);padding-bottom:clamp(150px,25vw,350px)}
+.board :focus-visible,.end :focus-visible{outline-color:var(--deep)}
+
+nav{position:sticky;top:12px;z-index:20;height:0}nav>div{transform:translateY(14px)}
+nav>div{max-width:1240px;margin-inline:auto;padding-inline:var(--g)}
+nav .bar{display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--text);border-radius:18px;padding:7px 7px 7px 16px;box-shadow:0 0 0 1px #ffffff12}
+.brand{display:flex;align-items:center;gap:10px;font:700 23px/1 var(--head);text-decoration:none;margin-right:auto;min-height:44px}
+.logo .a{transform-origin:16px 92px;transition:transform .28s var(--ease)}
+.brand:hover .logo .a{transform:rotate(-14deg)}
+nav .l{color:#cfd6dc;text-decoration:none;font-size:16px;font-weight:500;padding:10px 14px;border-radius:11px;transition:background .2s,color .2s}
+nav .l:hover{background:var(--field);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border-radius:12px;background:var(--acc);color:var(--deep);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),background .2s}
+.btn:hover{background:#a9d6ff;transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.dk{background:var(--deep);color:#fff;min-height:58px;font-size:18px;padding:0 26px;border-radius:15px}.btn.dk:hover{background:#2b2f36}
+
+.hero{padding-top:clamp(118px,11vw,156px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);align-items:end}
+h1{font-size:clamp(43px,7.3vw,96px);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.hero p{font-size:clamp(17px,1.5vw,20px);line-height:1.5;font-weight:500;margin-bottom:24px;text-wrap:pretty}
+.hero small,.end small{display:block;font-size:15px;margin-top:13px;font-weight:500}
+
+/* Demo window */
+.demo{margin-top:calc(-1*clamp(108px,21vw,300px));position:relative}
+.win:focus{outline:0}.win{background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #ffffff17,0 30px 70px -20px #000b;font-size:14px;line-height:1.35;user-select:none;-webkit-user-select:none}
+.tb{display:flex;justify-content:space-between;align-items:center;background:#202020;color:#aeb4ba;padding:9px 16px;font-size:13px}
+.tb i{display:flex;gap:15px}.tb svg{width:11px;height:11px;stroke:currentColor;fill:none}
+.app{display:grid;grid-template-columns:182px 258px minmax(0,1fr)}
+.side{padding:16px 10px;border-right:1px solid #ffffff0a}
+.side .n{display:flex;align-items:center;gap:9px;font:600 21px/1 var(--head);padding:0 8px 18px}
+.side button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:10px;border-radius:8px;color:#e4e8ea;transition:background .18s}
+.side button:hover{background:var(--field)}.side button span{color:var(--dim)}
+.side button[aria-pressed=true]{background:#253440;color:var(--acc)}.side button[aria-pressed=true] span{color:var(--acc)}
+.edit{background:#1d2024;padding:16px 14px;display:flex;flex-direction:column;gap:11px}
+.edit b{font:600 21px/1.2 var(--head);color:var(--acc)}.edit p{color:var(--dim);font-size:13px}
+.segs{flex:1;background:#17191d;border-radius:8px;min-height:176px;padding:4px;display:grid;gap:4px;align-content:start}
+.seg{display:grid;grid-template-columns:36px minmax(0,1fr) 34px;align-items:center;gap:10px;border-radius:6px;padding:4px;cursor:pointer;color:var(--c);transition:background .18s}
+.seg:hover,.seg.on{background:#2d3646}
+.seg em{font-style:normal;display:grid;place-items:center;height:36px;border-radius:4px;background:var(--c);color:var(--deep);font-weight:600}
+.seg small{display:block;color:var(--dim);font-size:13px}
+.seg button{height:34px;border-radius:6px;color:var(--dim);display:grid;place-items:center}.seg button:hover{background:#ffffff14;color:#fff}
+.ab{min-height:44px;border-radius:9px;background:var(--field);font-weight:500;transition:background .18s,transform .2s var(--ease),opacity .18s}
+.ab:hover{background:#363c44}.ab:active{transform:scale(.97)}.ab:disabled{opacity:.45;pointer-events:none}
+.ab.p{background:var(--acc);color:var(--deep);font-weight:600}.ab.p:hover{background:#a9d6ff}.ab.t{background:#253440;color:var(--acc)}
+.view{background:#17191d;display:flex;flex-direction:column}
+.view header{padding:14px 18px 12px}.view header b{font-size:16px;font-weight:600;overflow-wrap:anywhere}.view header p{color:var(--dim);font-size:13px;margin-top:3px}
+.scr{position:relative;background:#000;cursor:pointer}.scr video{width:100%;aspect-ratio:16/9;display:block}.scr [hidden]{display:none}
+.ctl{padding:12px 18px 16px;display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row .ab{padding:0 15px}
+.row .play{width:54px;padding:0;display:grid;place-items:center}.row output{margin-right:auto;padding-left:4px;font-size:15px}
+kbd{font:inherit;opacity:.75}
+.tl{position:relative;height:48px;touch-action:pan-y;cursor:pointer}
+.tl::before{content:"";position:absolute;inset:15px 0;background:#2d3646;border-radius:3px}
+.cut{position:absolute;top:10px;bottom:10px;background:var(--c);border-radius:4px;opacity:.88}
+.cut.on{opacity:1;box-shadow:0 0 0 2px #fff}
+.cut i{position:absolute;top:-10px;bottom:-10px;width:26px;cursor:ew-resize;touch-action:none;display:grid;place-items:center}
+.cut i::after{content:"";width:5px;height:20px;border-radius:3px;background:var(--deep)}
+.cut i:first-child{left:-7px}.cut i:last-child{right:-7px}
+.hd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.hd::before{content:"";position:absolute;top:0;left:-5px;width:12px;height:12px;border-radius:50%;background:#fff}
+.mo{display:flex;gap:2px;height:28px;border-radius:5px;overflow:hidden;background:#22262b;color:var(--dim);font-size:13px}
+.mo span{background:var(--c);color:var(--deep);display:grid;place-items:center;font-weight:600;overflow:hidden;white-space:nowrap;transition:flex-grow .25s var(--ease)}
+.mo p{margin:auto}
+.done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#101215e8;text-align:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;cursor:default}
+.done.on{opacity:1;visibility:visible}.done b{font:600 clamp(20px,2.4vw,28px)/1.1 var(--head)}.done p{color:#c9d1d8;max-width:38ch;font-size:15px}
+.hint{color:var(--dim);font-size:15px;margin-top:16px;display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap}
+
+/* Scroll cut */
+.cutter{height:300vh;margin-top:clamp(80px,10vw,150px)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5.5vh,62px);padding-top:76px;overflow:clip}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px clamp(28px,5vw,80px);align-items:end}
+.strip{position:relative;height:clamp(150px,33vh,330px)}
+.fr{position:absolute;left:0;top:50%;will-change:transform,opacity}
+.fr canvas{width:100%;height:100%;border-radius:4px}
+.fr::after{content:"";position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 3px var(--c,transparent),0 0 0 1px var(--c,transparent);opacity:var(--o,0)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps li{border-top:3px solid var(--line);padding-top:14px;color:var(--dim);position:relative;transition:color .3s}
+.steps li::before{content:"";position:absolute;top:-3px;left:0;height:3px;width:100%;background:var(--acc);transform:scaleX(var(--p,0));transform-origin:0 0}
+.steps b{display:block;font:600 21px/1.2 var(--head);color:var(--text);margin-bottom:4px}
+
+/* Features */
+section{padding-block:clamp(64px,8.5vw,130px)}
+.lib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px clamp(28px,6vw,96px);align-items:center}
+.lib h2,.lib .lede{margin-bottom:20px}
+.find{background:var(--panel);border-radius:22px;padding:clamp(14px,2vw,24px)}
+.find label{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:12px;padding:0 16px;color:var(--dim)}
+.find input{flex:1;background:none;border:0;outline:0;min-height:52px;color:#fff;font-size:17px}.find label:focus-within{box-shadow:0 0 0 2px var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chips button{min-height:44px;padding:0 15px;border-radius:10px;background:var(--field);font-size:15px;transition:background .18s}.chips button:hover{background:#363c44}.chips button[aria-pressed=true]{background:#253440;color:var(--acc)}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;height:392px;align-content:start;overflow:hidden;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+.clips li{font-size:14px;line-height:1.3;animation:in .35s var(--ease)}.clips canvas{width:100%;aspect-ratio:16/9;border-radius:8px;margin-bottom:7px}
+.clips b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.clips span{color:var(--dim);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clips p{grid-column:1/-1;color:var(--dim);padding:30px 0;text-align:center}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.aud{background:var(--or);color:#2a1606}
+.aud .top{margin-bottom:clamp(28px,4vw,56px)}.aud .lede{color:#2a1606}
+.trk{display:grid;grid-template-columns:212px minmax(0,1fr);align-items:center;gap:20px;width:100%;text-align:left;border-top:2px solid #2a1606;padding:14px 0;min-height:104px}
+.trk:last-child{border-bottom:2px solid #2a1606}.aud :focus-visible{outline-color:#2a1606}
+.trk span{display:flex;align-items:center;gap:14px;font:600 22px/1.15 var(--head)}
+.trk i{width:30px;height:30px;border-radius:9px;border:2px solid #2a1606;display:grid;place-items:center;transition:background .2s;flex:none}
+.trk i svg{stroke:var(--or);transition:transform .25s var(--ease)}.trk[aria-checked=true] i{background:#2a1606}.trk[aria-checked=false] i svg{transform:scale(0)}
+.trk small{display:block;font:500 15px/1.3 "Instrument Sans",sans-serif}
+.wave{display:flex;align-items:center;gap:3px;height:74px;overflow:hidden}
+.wave u{flex:1 1 0;background:#2a1606;border-radius:3px;height:calc(var(--h)*1%);transition:height .45s var(--ease),opacity .3s}
+.trk[aria-checked=false] u{height:3px;opacity:.55}
+.sum{margin-top:18px;font-weight:600}
+.keys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px clamp(28px,6vw,96px);align-items:center}
+.keys h2{margin-bottom:18px}
+.keys ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+.keys li{font-size:16px;color:var(--dim)}
+.keys kbd{opacity:1;display:grid;place-items:center;width:fit-content;min-width:64px;height:60px;padding:0 16px;border-radius:12px;background:#2f343b;box-shadow:inset 0 -6px 0 #1f2328;color:#fff;font:600 20px/1 var(--head);padding-bottom:5px;margin-bottom:11px;transition:transform .1s,background .1s,color .1s,box-shadow .1s}
+.keys .hit kbd{background:var(--acc);color:var(--deep);box-shadow:inset 0 -2px 0 #5d9edb;transform:translateY(4px)}
+.priv{background:var(--panel)}
+.priv .top{align-items:start}.priv .lede+.lede{margin-top:14px}
+
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px clamp(28px,6vw,96px)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;list-style:none;padding:20px 0;font:600 20px/1.25 var(--head)}summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .3s var(--ease);color:var(--acc)}details[open] summary svg{transform:rotate(45deg)}summary:hover{color:var(--acc)}
+details p{color:var(--dim);padding:0 44px 22px 0;max-width:64ch}
+
+.end{background:var(--acc);color:var(--deep);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;padding-block:clamp(72px,9vw,140px) 0;overflow:clip}
+.end .top{align-items:end}.end h2{font-size:clamp(42px,7vw,92px);font-weight:800;letter-spacing:-.035em;line-height:.95}
+footer{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-top:clamp(64px,9vw,130px);padding-block:20px;border-top:2px solid var(--deep);font-size:15px;font-weight:500}
+footer a{padding-block:10px;text-underline-offset:4px}footer span{margin-right:auto}
+.end .arm{animation:none;margin:0;background:repeating-linear-gradient(48deg,var(--deep) 0 clamp(26px,3.6vw,52px),var(--acc) 0 clamp(52px,7.2vw,104px))}
+
+@media(max-width:1080px){.app{grid-template-columns:226px minmax(0,1fr)}.side{grid-column:1/-1;display:flex;gap:4px;padding:8px;border:0;overflow-x:auto;scrollbar-width:none}.side .n{display:none}.side button{width:auto;flex:none;gap:10px}}
+@media(max-width:800px){
+nav .l{display:none}
+.hero,.top,.lib,.keys,.faq{grid-template-columns:minmax(0,1fr)}
+.app{grid-template-columns:minmax(0,1fr)}.view{order:1}.side{order:0}.edit{order:2}.segs{min-height:0}.edit>p{display:none}
+.stage{gap:26px}.stage .lede{font-size:16px}.strip{height:26vh}.steps{gap:12px}.steps p{display:none}.steps b{font-size:16px}
+.trk{grid-template-columns:minmax(0,1fr);gap:8px}.wave{height:52px;gap:2px}
+}
+@media(max-width:520px){
+.win{border-radius:12px;margin-inline:calc(var(--g)*-.5)}.ctl,.view header{padding-inline:12px}.row{gap:7px}.row output{order:5;width:100%;margin:0;padding:0}.row .cutb{flex:1;padding:0 8px}
+.clips{grid-template-columns:repeat(2,minmax(0,1fr));height:432px}.clips span{font-size:12px}.keys ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.btn.dk{width:100%}nav .btn{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cutter{height:auto}.stage{position:static;height:auto;padding-block:40px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 256 256"><g class="a"><path fill="#88c5ff" d="M8 49 228 7l9 43L17 92Z"/><path fill="#17191d" d="m36 44 27-5 37 37-28 5ZM98 32l28-5 36 37-27 5ZM161 20l28-5 36 37-27 5Z"/></g><path fill="#88c5ff" d="M16 100h225v110a27 27 0 0 1-27 27H43a27 27 0 0 1-27-27Z"/><path fill="#17191d" d="m105 141 64 36-64 36Z"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="arm" id="top" aria-hidden="true"></div>
+<nav aria-label="Main"><div><div class="bar">
+<a class="brand" href="#top"><svg class="logo" width="30" height="30" viewBox="0 0 256 256" aria-hidden="true"><g class="a"><path fill="#88c5ff" d="M8 49 228 7l9 43L17 92Z"/><path fill="#101215" d="m36 44 27-5 37 37-28 5ZM98 32l28-5 36 37-27 5ZM161 20l28-5 36 37-27 5Z"/></g><path fill="#88c5ff" d="M16 100h225v110a27 27 0 0 1-27 27H43a27 27 0 0 1-27-27Z"/><path fill="#101215" d="m105 141 64 36-64 36Z"/></svg>Reel</a>
+<a class="l" href="#lossless">Editing</a><a class="l" href="#library">Library</a><a class="l" href="#questions">Questions</a>
+<a class="btn" href="https://github.com/johnnyp929/Reel/releases/latest/download/ReelSetup.exe">Download</a>
+</div></div></nav>
+
+<main>
+<div class="board"><div class="wrap hero">
+<h1>Cut your gaming clips without losing quality</h1>
+<div><p>Reel sorts your recordings by game, plays them back, and trims them without <span class="nb">re-encoding</span>. It runs on your PC and leaves the originals alone.</p>
+<a class="btn dk" href="https://github.com/johnnyp929/Reel/releases/latest/download/ReelSetup.exe"><svg width="22" height="22" aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
+<small>Free. Version 1.1, 69 MB, Windows 10 or 11</small></div>
+</div></div>
+
+<div class="wrap demo" id="try">
+<div class="win" id="win" tabindex="-1" role="group" aria-label="Working demo of the Reel editor">
+<div class="tb"><span>Reel &nbsp;|&nbsp; Studio</span><i aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M0 6h11"/></svg><svg viewBox="0 0 11 11"><path d="M1 1h9v9H1z"/></svg><svg viewBox="0 0 11 11"><path d="m1 1 9 9M10 1l-9 9"/></svg></i></div>
+<div class="app">
+<div class="side" id="games"><div class="n"><svg width="27" height="27" aria-hidden="true"><use href="#logo"/></svg>Reel</div></div>
+<div class="edit"><b>Edit</b><p>Click a segment to jump to it. Drag its edges on the timeline to change the cut.</p>
+<div class="segs" id="segs"></div>
+<button class="ab t" id="prev">Preview all</button><button class="ab p" id="merge">Merge into one video</button></div>
+<div class="view"><header><b id="fn"></b><p id="meta"></p></header>
+<div class="scr" id="scr"><video id="vd" muted playsinline preload="none" poster="assets/ace-poster.jpg" aria-label="Valorant gameplay ending in an ace"></video>
+<div class="done" id="done" role="status"><b id="dh"></b><p>In Reel, this saves next to your recording. The original doesn't change.</p><button class="ab p" id="again" style="padding:0 20px">Keep editing</button></div></div>
+<div class="ctl">
+<div class="tl" id="tl"><div id="cuts"></div><div class="hd" id="hd"></div></div>
+<div class="mo" id="mo" aria-hidden="true"></div>
+<div class="row"><button class="ab p play" id="play" aria-label="Play or pause"><svg width="20" height="20" viewBox="0 0 24 24"><path id="pi" fill="currentColor" d=""/></svg></button><output class="num" id="tm"></output>
+<button class="ab t cutb" id="bi">Start segment <kbd>(I)</kbd></button><button class="ab cutb" id="bo">End segment <kbd>(O)</kbd></button></div>
+</div></div></div></div>
+<p class="hint"><span>This one works. Drag a segment's edges, or press Merge.</span><span>Real Valorant clip.</span></p>
+</div>
+
+<div class="cutter" id="lossless"><div class="stage">
+<div class="wrap top" style="width:100%"><h2>Trimming never <span class="nb">re-encodes</span> your video</h2><p class="lede">Many editors rebuild the video when you export, which costs time and quality. Reel copies the footage you keep as it was recorded.</p></div>
+<div class="wrap" style="width:100%"><div class="strip" id="strip" role="img" aria-label="A strip of ten video frames. Four are kept and joined together, the other six fall away."></div></div>
+<div class="wrap" style="width:100%"><ul class="steps" id="steps">
+<li><b>Mark the good parts</b><p>Press I and O while the clip plays.</p></li><li><b>Drop the rest</b><p>Anything outside a segment is left out.</p></li><li><b>Save the clip</b><p>Merge segments in any order, or save them separately.</p></li></ul></div>
+</div></div>
+
+<section id="library"><div class="wrap lib">
+<div><h2>Find the clip from last Tuesday</h2><p class="lede">Point Reel at the folders you record to. Each game folder becomes a category, and one search covers clip names, games and dates.</p><p class="lede">Nothing gets moved or copied, so your folders look the same tomorrow.</p></div>
+<div class="find"><label for="q"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm5 11.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search clips and games" autocomplete="off" aria-label="Search the demo clips and games"></label>
+<div class="chips" id="chips"></div><ul class="clips" id="clips" aria-live="polite"></ul></div>
+</div></section>
+
+<section class="aud" id="audio"><div class="wrap">
+<div class="top"><h2>Leave the voice chat out of it</h2><p class="lede">If OBS records your game, mic and friends on separate tracks, Reel lets you listen to each one and choose which go in the export.</p></div>
+<div id="trks"></div><p class="sum" id="sum" role="status"></p>
+</div></section>
+
+<section><div class="wrap keys"><div><h2>Quick from the keyboard</h2><p class="lede">You can go from a long recording to a finished clip with a few keys. Press one now to see it light up.</p></div>
+<ul id="keys"></ul></div></section>
+
+<section class="priv" id="privacy"><div class="wrap top"><h2>Your library stays on your PC</h2><div><p class="lede">There's no account to make, and Reel doesn't upload your videos, file names or folders.</p><p class="lede">It asks GitHub for a newer version at most once a day when it opens, which shares your IP address with GitHub. You can switch that off in Settings.</p></div></div></section>
+
+<section class="faq wrap" id="questions"><h2>Before you install</h2><div id="faq"></div></section>
+</main>
+
+<div class="end"><div class="wrap"><div class="top"><h2>Go cut something good</h2><div>
+<a class="btn dk" href="https://github.com/johnnyp929/Reel/releases/latest/download/ReelSetup.exe"><svg width="22" height="22" aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
+<small>Free for 64-bit Windows 10 and 11</small></div></div>
+<footer><span>Reel was built entirely with Codex and Claude.<br>Riot Games and Valve do not endorse or sponsor this project.</span><a href="https://github.com/johnnyp929/Reel/releases">Release notes</a><a href="https://github.com/johnnyp929/Reel">GitHub</a><a href="https://github.com/johnnyp929/Reel/blob/HEAD/THIRD-PARTY.md">Third-party licenses</a></footer></div>
+<div class="arm" aria-hidden="true"></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)},mod=(a,b)=>((a%b)+b)%b,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* Demo editor */
+const col=['var(--or)','var(--bl)','var(--pk)','var(--ye)','var(--vi)'];
+const games=[{g:'VALORANT',s:'ace'},{g:'League of Legends',s:'penta'},{g:'Counter-Strike 2',s:'mirage'}];
+const G0={g:'VALORANT',n:24,f:'Ace on Haven.mp4',m:'May 21, 2025  /  194 MB',d:29.5,segs:[[6.2,10.6,0],[25.9,29.1,1]]};
+let t=G0.segs[0][0],on=0,play=!still,pv=-1,open=null,vis=true,last=0;
+const fmt=s=>(s/60|0)+':'+(s%60).toFixed(1).padStart(4,'0'),win=$('win'),vd=$('vd');
+/* The clip is loaded whole, so scrubbing never waits on the network */
+let want=null;const jump=v=>{t=v;want=v};jump(t);
+fetch('assets/ace.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{vd.preload='auto';vd.src=URL.createObjectURL(b)}).catch(()=>{vd.preload='auto';vd.src='assets/ace.mp4'});
+function film(){const go=play&&vis&&!drag;if(vd.readyState){if(want!==null&&!vd.seeking){vd.currentTime=Math.min(want,G0.d-.04);want=null}else if(go&&want===null&&!vd.seeking&&!vd.paused)t=vd.currentTime}
+ if(go&&vd.paused&&vd.readyState>1)vd.play().catch(()=>{});else if(!go&&!vd.paused)vd.pause()}
+const total=()=>G0.segs.reduce((a,s)=>a+s[1]-s[0],0);
+{const b=document.createElement('button');b.setAttribute('aria-pressed',true);b.innerHTML=G0.g+' <span>'+G0.n+'</span>';b.onclick=()=>{on=0;pv=-1;jump(G0.segs[0]?.[0]??0);$('done').classList.remove('on');render();paint()};$('games').append(b);$('fn').textContent=G0.f;$('meta').textContent=G0.g+'  /  '+G0.m}
+function render(){
+ $('segs').innerHTML=G0.segs.map((s,i)=>`<div class="seg num ${i===on?'on':''}" data-i="${i}" style="--c:${col[s[2]]}"><em>${i+1}</em><div>${fmt(s[0])} to ${fmt(s[1])}<small>${(s[1]-s[0]).toFixed(1)} seconds</small></div><button aria-label="Remove segment ${i+1}" data-x="${i}"><svg width="14" height="14" viewBox="0 0 14 14"><path d="m2 2 10 10M12 2 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`).join('')||'<p style="padding:14px">No segments. Press Start segment, then End segment.</p>';
+ $('cuts').innerHTML=G0.segs.map((s,i)=>`<div class="cut ${i===on?'on':''}" data-i="${i}" style="--c:${col[s[2]]}">${['start','end'].map((n,e)=>`<i data-e="${e}" tabindex="0" role="slider" aria-label="Segment ${i+1} ${n}" aria-valuemin="0" aria-valuemax="${G0.d}"></i>`).join('')}</div>`).join('');
+ place()}
+function place(){
+ [...$('cuts').children].forEach((e,i)=>{const s=G0.segs[i];e.style.left=s[0]/G0.d*100+'%';e.style.width=(s[1]-s[0])/G0.d*100+'%';[0,1].forEach(k=>{e.children[k].setAttribute('aria-valuenow',s[k].toFixed(1));e.children[k].setAttribute('aria-valuetext',fmt(s[k]))})});
+ [...$('segs').querySelectorAll('.seg')].forEach((e,i)=>{const s=G0.segs[i];e.children[1].innerHTML=fmt(s[0])+' to '+fmt(s[1])+'<small>'+(s[1]-s[0]).toFixed(1)+' seconds</small>'});
+ $('mo').innerHTML=G0.segs.map((s,i)=>`<span class="num" style="--c:${col[s[2]]};flex:${s[1]-s[0]} 1 0">${(s[1]-s[0]).toFixed(1)}s</span>`).join('')||'<p>Your finished clip</p>';
+ const n=G0.segs.length;$('merge').disabled=$('prev').disabled=!n;$('merge').textContent=n>1?'Merge into one video':'Save clip'}
+function paint(){$('hd').style.left=t/G0.d*100+'%';$('tm').textContent=fmt(t)+' / '+fmt(G0.d);$('pi').setAttribute('d',play?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');
+ $('prev').textContent=pv>=0?'Exit preview':G0.segs.length>1?'Preview all':'Preview segment';$('bi').textContent=open===null?'Start segment (I)':'Started at '+fmt(open)}
+function pick(i){on=i;[$('cuts'),$('segs')].forEach(b=>[...b.children].forEach((e,k)=>e.classList.toggle('on',k===i)))}
+const seek=v=>{jump(clamp(v,0,G0.d));pv=-1;paint()};
+$('segs').onclick=e=>{const x=e.target.closest('[data-x]'),s=e.target.closest('[data-i]');if(x){G0.segs.splice(+x.dataset.x,1);on=0;pv=-1;render();paint()}else if(s){pick(+s.dataset.i);seek(G0.segs[on][0])}};
+let drag=null;const tl=$('tl'),at=e=>{const r=tl.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width,0,1)*G0.d};
+const trim=(i,k,v)=>{const s=G0.segs[i];s[k]=k?clamp(v,s[0]+.5,G0.d):clamp(v,0,s[1]-.5);place();seek(s[k])};
+tl.onpointerdown=e=>{const h=e.target.closest('i'),c=e.target.closest('.cut');if(c)pick(+c.dataset.i);drag={h:h?+h.dataset.e:-1,was:play};play=false;tl.setPointerCapture(e.pointerId);if(!h)seek(at(e))};
+tl.onpointermove=e=>{if(drag)drag.h<0?seek(at(e)):trim(on,drag.h,at(e))};
+tl.onpointerup=tl.onpointercancel=()=>{if(drag){play=drag.was;drag=null;paint()}};
+tl.onkeydown=e=>{const h=e.target.closest('i'),d={ArrowLeft:-.5,ArrowRight:.5}[e.key];if(h&&d){e.preventDefault();e.stopPropagation();const i=+h.parentNode.dataset.i;pick(i);trim(i,+h.dataset.e,G0.segs[i][+h.dataset.e]+d)}};
+const toggle=()=>{play=!play;paint()};$('play').onclick=toggle;$('scr').onclick=e=>{if(!e.target.closest('.done'))toggle()};
+$('bi').onclick=()=>{open=t;paint()};
+$('bo').onclick=()=>{let a=open===null?Math.max(0,t-4):open,b=t;if(b<a)[a,b]=[b,a];if(b-a<.5)b=Math.min(G0.d,a+.5);if(G0.segs.length<5){const used=G0.segs.map(s=>s[2]);G0.segs.push([a,b,[0,1,2,3,4].find(k=>!used.includes(k))]);on=G0.segs.length-1}open=null;render();paint()};
+$('prev').onclick=()=>{if(pv>=0)pv=-1;else{pv=0;jump(G0.segs[0][0]);pick(0);play=true}paint()};
+$('merge').onclick=()=>{play=false;pv=-1;$('dh').textContent='Your '+total().toFixed(1)+' second clip is ready';$('done').classList.add('on');paint();$('again').focus({preventScroll:true})};
+$('again').onclick=()=>{$('done').classList.remove('on');play=!still;paint()};
+win.addEventListener('pointerdown',e=>{if(!e.target.closest('button,i'))win.focus({preventScroll:true})});
+win.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='i')$('bi').click();else if(k==='o')$('bo').click();else if(k===' '&&!e.target.closest('button')){e.preventDefault();toggle()}});
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(win);
+render();paint();
+
+/* Film strip that gets cut as you scroll */
+const pic=(s,f)=>{const i=new Image;i.onload=()=>f(i);i.src='assets/'+s+'.jpg'};let sheet=null;pic('ace-strip',i=>{sheet=i;size()});
+const strip=$('strip'),N=10,keep={2:0,3:1,6:2,7:3},frs=[];
+for(let i=0;i<N;i++){const f=document.createElement('div');f.className='fr';const c=document.createElement('canvas');f.append(c);strip.append(f);frs.push(f);if(i in keep)f.style.setProperty('--c',keep[i]<2?col[0]:col[1])}
+let W=0,H=0,cur=still?1:0;
+function size(){W=strip.clientWidth;H=strip.clientHeight;const fw=W/N,h=Math.min(H*.62,fw*1.7);frs.forEach((f,i)=>{f.style.width=fw-3+'px';f.style.height=h+'px';f.style.marginTop=-h/2+'px';const c=f.firstChild;c.width=Math.round(fw*3.4);c.height=Math.round(h*3.4);if(sheet){const sh=424*c.height/c.width;c.getContext('2d').drawImage(sheet,i*424,Math.max(0,(720-sh)*.6),424,Math.min(720,sh),0,0,c.width,c.height)}});cutAt(cur)}
+const sm=(p,a,b)=>{const x=clamp((p-a)/(b-a),0,1);return x*x*(3-2*x)};
+function cutAt(p){const fw=W/N,h=Math.min(H*.62,fw*1.7),S=Math.min(H/h,W/(fw*4.1),2.6),mark=sm(p,.04,.24),k=sm(p,.62,.94);
+ frs.forEach((f,i)=>{const x=i*fw;if(i in keep){const fx=W/2+(keep[i]-1.5)*fw*S-fw/2;f.style.transform=`translate3d(${x+(fx-x)*k}px,${-6*mark*(1-k)}px,0) scale(${1+(S-1)*k})`;f.style.setProperty('--o',mark);f.style.zIndex=1}
+  else{const d=sm(p,.3+rnd(i)*.08,.54+rnd(i)*.08);f.style.transform=`translate3d(${x}px,${d*H*.42}px,0) rotate(${(rnd(i+4)-.5)*46*d}deg)`;f.style.opacity=clamp(1-d*1.35,0,1)}});
+ [[0,.28],[.28,.6],[.6,.95]].forEach(([a,b],i)=>$('steps').children[i].style.setProperty('--p',clamp((p-a)/(b-a),0,1)))}
+const ro=new ResizeObserver(size);ro.observe(strip);size();
+const cutter=$('lossless');
+function goal(){if(still)return 1;const r=cutter.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight),0,1)}
+
+/* One loop drives everything, and idles when nothing moves */
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ film();if(play&&vis&&!drag){if(pv>=0){if(t>=G0.segs[pv][1]){pv=(pv+1)%G0.segs.length;jump(G0.segs[pv][0]);pick(pv)}}else if(t>=G0.d-.06)jump(0);paint()}
+ const g=goal();if(Math.abs(g-cur)>.0004){cur+=(g-cur)*(1-Math.exp(-dt*11));cutAt(cur)}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* Library search */
+const names=[['Ace on Haven',0,21],['Rengar pentakill',1,21],['Ace on Mirage',2,20],['Triple from garage',0,18],['River fight',1,17],['Through the smoke',2,14],['Last one mid',0,13],['Quadra in mid',1,12],['Holding A site',2,11],['Cyber cage hold',0,9],['One more chase',1,8],['Quiet corner',0,6]];
+let cat=-1;const vn=[0,0,0],cards=names.map(([n,g,d],i)=>{const li=document.createElement('li'),c=document.createElement('canvas');c.width=400;c.height=225;c.dataset.k=vn[g]++;const b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=games[g].g+', Dec '+d;li.append(c,b,s);return{li,g,k:(n+' '+games[g].g+' dec '+d+' 2026-12-'+String(d).padStart(2,'0')).toLowerCase()}});
+function find(){const q=$('q').value.trim().toLowerCase(),r=cards.filter(c=>(cat<0||c.g===cat)&&c.k.includes(q));const box=$('clips');box.replaceChildren(...r.map(c=>c.li));if(!r.length){const p=document.createElement('p');p.textContent='No clips match. Try "ace" or "dec 14".';box.append(p)}[...$('chips').children].forEach((b,i)=>b.setAttribute('aria-pressed',i-1===cat))}
+['All clips',...games.map(g=>g.g)].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{cat=i-1;find()};$('chips').append(b)});
+$('q').oninput=()=>{cat=-1;find()};find();
+games.forEach((q,n)=>pic(q.s+'-thumbs',m=>cards.forEach(c=>{const v=c.li.firstChild;if(c.g===n)v.getContext('2d').drawImage(m,v.dataset.k*480,0,480,270,0,0,400,225)})));
+
+/* Audio tracks */
+const trk=[['Game','Track 1',(i)=>30+rnd(i)*66],['Microphone','Track 2',(i)=>Math.sin(i*.21)+Math.sin(i*.07)>.35?18+rnd(i+300)*62:4],['Voice chat','Track 3',(i)=>Math.sin(i*.16+2)+Math.sin(i*.05+1)>.1?22+rnd(i+600)*72:4]],sel=[1,1,0];
+const NB=innerWidth<800?64:130;
+function sum(){const k=trk.filter((_,i)=>sel[i]).map(x=>x[0]);$('sum').textContent=k.length?'Exporting with: '+k.join(', ').toLowerCase():'Exporting video only, with no sound'}
+trk.forEach(([n,s,f],i)=>{const b=document.createElement('button');b.className='trk';b.setAttribute('role','checkbox');b.setAttribute('aria-checked',!!sel[i]);b.innerHTML=`<span><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 7" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span style="display:block">${n}<small>${s}</small></span></span><div class="wave" aria-hidden="true">${Array.from({length:NB},(_,k)=>`<u style="--h:${f(k*130/NB|0).toFixed(0)}"></u>`).join('')}</div>`;b.onclick=()=>{sel[i]=1-sel[i];b.setAttribute('aria-checked',!!sel[i]);sum()};$('trks').append(b)});sum();
+
+/* Keys, questions */
+const keys=[['I','Start a segment','i'],['O','End it','o'],['Space','Play or pause',' '],['F','Full screen','f'],['← →','Skip five seconds','arrow'],['Ctrl E','Open the editor','e']];
+$('keys').innerHTML=keys.map(k=>`<li><kbd>${k[0]}</kbd>${k[1]}</li>`).join('');
+const hit=(e,v)=>{const k=e.key?.toLowerCase()||'',i=keys.findIndex(x=>x[2]==='arrow'?k==='arrowleft'||k==='arrowright':x[2]===k);if(i>=0&&!/INPUT/.test(e.target.tagName))$('keys').children[i].classList.toggle('hit',v)};
+addEventListener('keydown',e=>hit(e,true));addEventListener('keyup',e=>hit(e,false));addEventListener('blur',()=>[...$('keys').children].forEach(l=>l.classList.remove('hit')));
+$('faq').innerHTML=[['Why does Windows warn me about the installer?',"Reel isn't code-signed yet, so Windows may say it comes from an unknown publisher. Download it only from the links on this page or from Reel's GitHub releases."],
+['What do I need to run it?','A 64-bit version of Windows 10 or 11 and .NET Framework 4.8. Allow about 200 MB of free space. Windows N editions also need Microsoft\'s Media Feature Pack.'],
+['Will it play my recordings?','Reel uses the video support built into Windows. Some recordings, such as HEVC or AV1, may need a video extension from the Microsoft Store.'],
+['Are lossless cuts exact to the frame?','Not always. Merged clips and MKV files can start up to about 3 seconds early in many recordings. A trimmed MP4 starts at your cut, but earlier footage can stay hidden in the file, so don\'t rely on trimming to remove something private.'],
+['Does Reel change my original videos?','Editing never does. Exports are saved as new files. An original changes only if you choose to rename it or move it to the Recycle Bin.'],
+['How do updates work?','Reel tells you when a new version is out. Choose Update now and it downloads, installs and reopens. Your clips and settings stay.']
+].map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}<svg width="24" height="24" aria-hidden="true"><use href="#plus"/></svg></summary><p>${q[1]}</p></details>`).join('');
+document.fonts?.ready.then(()=>{paint();size()});
+}
+</script>
+</body>
+</html>
