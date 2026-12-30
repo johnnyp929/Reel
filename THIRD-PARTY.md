@@ -24,7 +24,8 @@ SHA-256 of that archive:
 
 ## Source code
 
-Reel 1.0, 1.1 and 1.2 include the same FFmpeg files. These archives are attached to the
+Reel 1.0, 1.1, 1.2 and 1.2.1 include the same FFmpeg files. These archives are attached to the
+[1.2.1](https://github.com/johnnyp929/Reel/releases/tag/v121),
 [1.2](https://github.com/johnnyp929/Reel/releases/tag/v120),
 [1.1](https://github.com/johnnyp929/Reel/releases/tag/v110) and
 [1.0](https://github.com/johnnyp929/Reel/releases/tag/v100) releases:
@@ -66,6 +67,16 @@ Reel 1.0, 1.1 and 1.2 include the same FFmpeg files. These archives are attached
 | libudfread | [videolan/libudfread 8394f9d7](https://code.videolan.org/videolan/libudfread/-/tree/8394f9d70c83138e87a688b65af07f4caa6119ec) |
 | LAME | [lame/svn/trunk/lame](https://svn.code.sf.net/p/lame/svn/trunk/lame), revision 7175 |
 | soxr | [soxr/code](https://git.code.sf.net/p/soxr/code), commit `945b592b70470e29f917f4de89b4281fbbd540c0` |
+
+## Inno Setup 7.1.1
+
+ReelSetup.exe and the uninstaller in Reel 1.2.1 were made with [Inno Setup](https://jrsoftware.org/).
+
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+
+Inno Setup is provided "as-is," without any express or implied warranty. The full
+license is at https://jrsoftware.org/files/is/license.txt.
 
 ## Earlier releases
 

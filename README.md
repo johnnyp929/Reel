@@ -13,7 +13,8 @@ by game and leaves the originals in their folders.
 3. Open Reel and add your video folders. Use **Edit** or **Ctrl+E** to open the built-in editor.
 
 Requires 64-bit Windows 10 or 11 and .NET Framework 4.8. The download is about
-69 MB and a new install takes about 165 MB. Allow about 200 MB of free space.
+53 MB and Reel takes about 170 MB once installed. Setup needs about 450 MB of free
+space while it runs. It doesn't need administrator rights.
 
 Reel plays video with Windows Media Foundation, which is part of Windows. Some
 recordings, such as HEVC or AV1, may need a video extension from the Microsoft
@@ -63,7 +64,8 @@ Good to know about lossless files:
 Reel tells you when a new version is out. Choose **Update now** in the sidebar or
 in **Settings → About**. Reel downloads the update, checks it, closes, installs it
 and opens again. Your clips and settings stay. If the update can't be installed,
-Reel goes back to the version you had.
+Reel goes back to the version you had. If your PC loses power during an update, run
+**ReelSetup.exe** again. It puts the old version back before it updates.
 
 Windows may ask you to confirm the update, because Reel is unsigned. If you say
 no, nothing changes. If Reel is in a folder that needs administrator rights, it
@@ -71,8 +73,15 @@ offers to save the installer so you can run it yourself.
 
 Version 1.0 and Build 28 can't install updates themselves. In 1.0, open
 **Settings → About → Check for updates**, save the installer, close Reel and run
-it. In Build 28, the button is directly in **Settings**, and version 1.2 appears
-as Build 120.
+it. In Build 28, the button is directly in **Settings**, and version 1.2.1 appears
+as Build 121.
+
+## Uninstall
+
+Close Reel. Open **Windows Settings → Apps → Installed apps**, find Reel and choose
+**Uninstall**. Your clips, exports and settings stay. This works from version 1.2.1 on.
+Reel isn't in that list if you use a portable copy, so delete its folder instead. Move
+out any files of your own first.
 
 ## Privacy
 
