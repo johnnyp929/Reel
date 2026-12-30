@@ -207,7 +207,7 @@ nav .l{display:none}
 <h1>Cut your gaming clips without losing quality</h1>
 <div><p>Reel sorts your recordings by game, plays them back, and trims them without <span class="nb">re-encoding</span>. It runs on your PC and leaves the originals alone.</p>
 <a class="btn dk" href="/download/ReelSetup.exe" download><svg width="22" height="22" aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
-<small>Free. Version 1.2, 69 MB, Windows 10 or 11</small></div>
+<small>Free. Version 1.2.1, 53 MB, Windows 10 or 11</small></div>
 </div></div>
 
 <div class="wrap demo" id="try">
@@ -361,15 +361,16 @@ $('keys').innerHTML=keys.map(k=>`<li><kbd>${k[0]}</kbd>${k[1]}</li>`).join('');
 const hit=(e,v)=>{const k=e.key?.toLowerCase()||'',i=keys.findIndex(x=>x[2]==='arrow'?k==='arrowleft'||k==='arrowright':x[2]===k);if(i>=0&&!/INPUT/.test(e.target.tagName))$('keys').children[i].classList.toggle('hit',v)};
 addEventListener('keydown',e=>hit(e,true));addEventListener('keyup',e=>hit(e,false));addEventListener('blur',()=>[...$('keys').children].forEach(l=>l.classList.remove('hit')));
 $('faq').innerHTML=[['Why does Windows warn me about the installer?',"Reel isn't code-signed yet, so Windows may say it comes from an unknown publisher. Download it only from the links on this page or from Reel's GitHub releases."],
-['What do I need to run it?','A 64-bit version of Windows 10 or 11 and .NET Framework 4.8. Allow about 200 MB of free space. Windows N editions also need Microsoft\'s Media Feature Pack.'],
+['What do I need to run it?','A 64-bit version of Windows 10 or 11 and .NET Framework 4.8. Reel takes about 170 MB once installed, and setup needs about 450 MB free while it runs. Windows N editions also need Microsoft\'s Media Feature Pack.'],
 ['Will it play my recordings?','Reel uses the video support built into Windows. Some recordings, such as HEVC or AV1, may need a video extension from the Microsoft Store.'],
-['Is all of it free?','Yes. Every feature in Reel 1.2 is free, with no account, time limit or watermark.'],
+['Is all of it free?','Yes. Every feature in Reel is currently free, with no account, time limit or watermark.'],
 ['Can I slow a clip down or speed it up?','Yes, playback runs from 0.25x to 2x. Windows plays no sound at 0.25x.'],
 ['Can I join videos I already have?','Yes, without re-encoding, as long as they match in size, frame rate, video type and audio tracks. If one doesn\'t match, Reel tells you which and why.'],
 ['Does anything re-encode?','Trimming and merging don\'t. Batch export, vertical video, audio mixing and the smaller copies for Discord do, so their quality is lower than the original.'],
 ['Are lossless cuts exact to the frame?','Not always. Merged clips and MKV files can start up to about 3 seconds early in many recordings. A trimmed MP4 starts at your cut, but earlier footage can stay hidden in the file, so don\'t rely on trimming to remove something private.'],
 ['Does Reel change my original videos?','Editing never does. Exports are saved as new files. An original changes only if you choose to rename it or move it to the Recycle Bin.'],
-['How do updates work?','Reel tells you when a new version is out. Choose Update now and it downloads, installs and reopens. Your clips and settings stay.']
+['How do updates work?','Reel tells you when a new version is out. Choose Update now and it downloads, installs and reopens. Your clips and settings stay.'],
+['How do I uninstall it?','Close Reel, then remove it in Windows Settings under Apps. Your clips, exports and settings stay.']
 ].map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}<svg width="24" height="24" aria-hidden="true"><use href="#plus"/></svg></summary><p>${q[1]}</p></details>`).join('');
 document.fonts?.ready.then(()=>{paint();size()});
 }

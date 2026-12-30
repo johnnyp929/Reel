@@ -2,7 +2,7 @@
 # Vercel runs this. It copies the page and adds the installer, after checking it.
 # Change TAG and the version in index.html together with each Reel release.
 set -eu
-TAG=v120
+TAG=v121
 BASE=https://github.com/johnnyp929/Reel/releases/download/$TAG
 cd "$(dirname "$0")"
 OUT=../public
