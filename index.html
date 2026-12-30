@@ -41,7 +41,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{border:0;backgrou
 .num{font-variant-numeric:tabular-nums}
 
 /* The page is the logo: a striped arm, then the blue board */
-.arm{height:clamp(30px,4.4vw,60px);background:repeating-linear-gradient(48deg,var(--acc) 0 clamp(26px,3.6vw,52px),var(--deep) 0 clamp(52px,7.2vw,104px));transform-origin:0 100%;margin-bottom:clamp(5px,.7vw,9px);animation:clap .85s both}
+.arm{height:clamp(30px,4.4vw,60px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6160' height='60' viewBox='0 0 6160 60'%3E%3Cpath fill='%2317191d' d='M-124 0h70l54 60h-70ZM16 0h70l54 60h-70ZM156 0h70l54 60h-70ZM296 0h70l54 60h-70ZM436 0h70l54 60h-70ZM576 0h70l54 60h-70ZM716 0h70l54 60h-70ZM856 0h70l54 60h-70ZM996 0h70l54 60h-70ZM1136 0h70l54 60h-70ZM1276 0h70l54 60h-70ZM1416 0h70l54 60h-70ZM1556 0h70l54 60h-70ZM1696 0h70l54 60h-70ZM1836 0h70l54 60h-70ZM1976 0h70l54 60h-70ZM2116 0h70l54 60h-70ZM2256 0h70l54 60h-70ZM2396 0h70l54 60h-70ZM2536 0h70l54 60h-70ZM2676 0h70l54 60h-70ZM2816 0h70l54 60h-70ZM2956 0h70l54 60h-70ZM3096 0h70l54 60h-70ZM3236 0h70l54 60h-70ZM3376 0h70l54 60h-70ZM3516 0h70l54 60h-70ZM3656 0h70l54 60h-70ZM3796 0h70l54 60h-70ZM3936 0h70l54 60h-70ZM4076 0h70l54 60h-70ZM4216 0h70l54 60h-70ZM4356 0h70l54 60h-70ZM4496 0h70l54 60h-70ZM4636 0h70l54 60h-70ZM4776 0h70l54 60h-70ZM4916 0h70l54 60h-70ZM5056 0h70l54 60h-70ZM5196 0h70l54 60h-70ZM5336 0h70l54 60h-70ZM5476 0h70l54 60h-70ZM5616 0h70l54 60h-70ZM5756 0h70l54 60h-70ZM5896 0h70l54 60h-70ZM6036 0h70l54 60h-70Z'/%3E%3C/svg%3E") 0 0/auto 100% no-repeat var(--acc);transform-origin:0 100%;margin-bottom:clamp(5px,.7vw,9px);animation:clap .85s both}
 @keyframes clap{0%{transform:rotate(-7deg)}45%{transform:rotate(-7deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}68%{transform:none}80%{transform:rotate(-.7deg)}100%{transform:none}}
 .board{background:var(--acc);color:var(--deep);border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px);padding-bottom:clamp(150px,25vw,350px)}
 .board :focus-visible,.end :focus-visible{outline-color:var(--deep)}
@@ -105,7 +105,11 @@ kbd{font:inherit;opacity:.75}
 .mo span{background:var(--c);color:var(--deep);display:grid;place-items:center;font-weight:600;overflow:hidden;white-space:nowrap;transition:flex-grow .25s var(--ease)}
 .mo p{margin:auto}
 .done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#101215e8;text-align:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;cursor:default}
-.done.on{opacity:1;visibility:visible}.done b{font:600 clamp(20px,2.4vw,28px)/1.1 var(--head)}.done p{color:#c9d1d8;max-width:38ch;font-size:15px}
+.done.on{opacity:1;visibility:visible;transition:opacity .25s}.done b{font:600 clamp(20px,2.4vw,28px)/1.1 var(--head)}.done p{color:#c9d1d8;max-width:38ch;font-size:15px}
+.dbs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}.dbs .ab{padding:0 20px}
+.row [hidden]{display:none}.edit,.side,.ctl{transition:opacity .25s}.win [inert]{opacity:.4}
+@media(max-width:360px){.done p{display:none}}
+.fin .cut{border-radius:0;opacity:1;box-shadow:none}.fin .cut i{display:none}
 .hint{color:var(--dim);font-size:15px;margin-top:16px;display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap}
 
 /* Scroll cut */
@@ -166,7 +170,7 @@ details p{color:var(--dim);padding:0 44px 22px 0;max-width:64ch}
 .end .top{align-items:end}.end h2{font-size:clamp(42px,7vw,92px);font-weight:800;letter-spacing:-.035em;line-height:.95}
 footer{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-top:clamp(64px,9vw,130px);padding-block:20px;border-top:2px solid var(--deep);font-size:15px;font-weight:500}
 footer a{padding-block:10px;text-underline-offset:4px}footer span{margin-right:auto}
-.end .arm{animation:none;margin:0;background:repeating-linear-gradient(48deg,var(--deep) 0 clamp(26px,3.6vw,52px),var(--acc) 0 clamp(52px,7.2vw,104px))}
+.end .arm{animation:none;margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6160' height='60' viewBox='0 0 6160 60'%3E%3Cpath fill='%2388c5ff' d='M-124 0h70l54 60h-70ZM16 0h70l54 60h-70ZM156 0h70l54 60h-70ZM296 0h70l54 60h-70ZM436 0h70l54 60h-70ZM576 0h70l54 60h-70ZM716 0h70l54 60h-70ZM856 0h70l54 60h-70ZM996 0h70l54 60h-70ZM1136 0h70l54 60h-70ZM1276 0h70l54 60h-70ZM1416 0h70l54 60h-70ZM1556 0h70l54 60h-70ZM1696 0h70l54 60h-70ZM1836 0h70l54 60h-70ZM1976 0h70l54 60h-70ZM2116 0h70l54 60h-70ZM2256 0h70l54 60h-70ZM2396 0h70l54 60h-70ZM2536 0h70l54 60h-70ZM2676 0h70l54 60h-70ZM2816 0h70l54 60h-70ZM2956 0h70l54 60h-70ZM3096 0h70l54 60h-70ZM3236 0h70l54 60h-70ZM3376 0h70l54 60h-70ZM3516 0h70l54 60h-70ZM3656 0h70l54 60h-70ZM3796 0h70l54 60h-70ZM3936 0h70l54 60h-70ZM4076 0h70l54 60h-70ZM4216 0h70l54 60h-70ZM4356 0h70l54 60h-70ZM4496 0h70l54 60h-70ZM4636 0h70l54 60h-70ZM4776 0h70l54 60h-70ZM4916 0h70l54 60h-70ZM5056 0h70l54 60h-70ZM5196 0h70l54 60h-70ZM5336 0h70l54 60h-70ZM5476 0h70l54 60h-70ZM5616 0h70l54 60h-70ZM5756 0h70l54 60h-70ZM5896 0h70l54 60h-70ZM6036 0h70l54 60h-70Z'/%3E%3C/svg%3E") 0 0/auto 100% no-repeat var(--deep)}
 
 @media(max-width:1080px){.app{grid-template-columns:226px minmax(0,1fr)}.side{grid-column:1/-1;display:flex;gap:4px;padding:8px;border:0;overflow-x:auto;scrollbar-width:none}.side .n{display:none}.side button{width:auto;flex:none;gap:10px}}
 @media(max-width:800px){
@@ -216,12 +220,12 @@ nav .l{display:none}
 <button class="ab t" id="prev">Preview all</button><button class="ab p" id="merge">Merge into one video</button></div>
 <div class="view"><header><b id="fn"></b><p id="meta"></p></header>
 <div class="scr" id="scr"><video id="vd" muted playsinline preload="none" poster="assets/ace-poster.jpg" aria-label="Valorant gameplay ending in an ace"></video>
-<div class="done" id="done" role="status"><b id="dh"></b><p>In Reel, this saves next to your recording. The original doesn't change.</p><button class="ab p" id="again" style="padding:0 20px">Keep editing</button></div></div>
+<div class="done" id="done" role="status"><b id="dh"></b><p id="dp">In Reel, this saves next to your recording. The original doesn't change.</p><div class="dbs"><button class="ab p" id="watch">Watch the clip</button><button class="ab" id="again">Back to editing</button></div></div></div>
 <div class="ctl">
 <div class="tl" id="tl"><div id="cuts"></div><div class="hd" id="hd"></div></div>
 <div class="mo" id="mo" aria-hidden="true"></div>
 <div class="row"><button class="ab p play" id="play" aria-label="Play or pause"><svg width="20" height="20" viewBox="0 0 24 24"><path id="pi" fill="currentColor" d=""/></svg></button><output class="num" id="tm"></output>
-<button class="ab t cutb" id="bi">Start segment <kbd>(I)</kbd></button><button class="ab cutb" id="bo">End segment <kbd>(O)</kbd></button></div>
+<button class="ab t cutb" id="bi">Start segment <kbd>(I)</kbd></button><button class="ab cutb" id="bo">End segment <kbd>(O)</kbd></button><button class="ab t" id="back" hidden>Back to editing</button></div>
 </div></div></div></div>
 <p class="hint"><span>This one works. Drag a segment's edges, or press Merge.</span><span>Real Valorant clip.</span></p>
 </div>
@@ -267,13 +271,16 @@ const rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)},
 const col=['var(--or)','var(--bl)','var(--pk)','var(--ye)','var(--vi)'];
 const games=[{g:'VALORANT',s:'ace'},{g:'League of Legends',s:'penta'},{g:'Counter-Strike 2',s:'mirage'}];
 const G0={g:'VALORANT',n:24,f:'Ace on Haven.mp4',m:'May 21, 2025  /  194 MB',d:29.5,segs:[[6.2,10.6,0],[25.9,29.1,1]]};
-let t=G0.segs[0][0],on=0,play=!still,pv=-1,open=null,vis=true,last=0;
+let fin=false,t=G0.segs[0][0],on=0,play=!still,pv=-1,open=null,vis=true,last=0;
 const fmt=s=>(s/60|0)+':'+(s%60).toFixed(1).padStart(4,'0'),win=$('win'),vd=$('vd');
 /* The clip is loaded whole, so scrubbing never waits on the network */
 let want=null;const jump=v=>{t=v;want=v};jump(t);
 fetch('assets/ace.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{vd.preload='auto';vd.src=URL.createObjectURL(b)}).catch(()=>{vd.preload='auto';vd.src='assets/ace.mp4'});
 function film(){const go=play&&vis&&!drag;if(vd.readyState){if(want!==null&&!vd.seeking){vd.currentTime=Math.min(want,G0.d-.04);want=null}else if(go&&want===null&&!vd.seeking&&!vd.paused)t=vd.currentTime}
  if(go&&vd.paused&&vd.readyState>1)vd.play().catch(()=>{});else if(!go&&!vd.paused)vd.pause()}
+/* Watching the finished clip: the timeline shows only the kept parts, joined */
+const off=i=>G0.segs.slice(0,i).reduce((a,s)=>a+s[1]-s[0],0),clipT=()=>off(pv)+clamp(t-G0.segs[pv][0],0,G0.segs[pv][1]-G0.segs[pv][0]);
+const seekClip=v=>{v=clamp(v,0,total()-.05);let i=0;while(i<G0.segs.length-1&&v>=off(i+1))i++;pv=i;jump(G0.segs[i][0]+v-off(i));paint()};
 const total=()=>G0.segs.reduce((a,s)=>a+s[1]-s[0],0);
 {const b=document.createElement('button');b.setAttribute('aria-pressed',true);b.innerHTML=G0.g+' <span>'+G0.n+'</span>';b.onclick=()=>{on=0;pv=-1;jump(G0.segs[0]?.[0]??0);$('done').classList.remove('on');render();paint()};$('games').append(b);$('fn').textContent=G0.f;$('meta').textContent=G0.g+'  /  '+G0.m}
 function render(){
@@ -281,29 +288,34 @@ function render(){
  $('cuts').innerHTML=G0.segs.map((s,i)=>`<div class="cut ${i===on?'on':''}" data-i="${i}" style="--c:${col[s[2]]}">${['start','end'].map((n,e)=>`<i data-e="${e}" tabindex="0" role="slider" aria-label="Segment ${i+1} ${n}" aria-valuemin="0" aria-valuemax="${G0.d}"></i>`).join('')}</div>`).join('');
  place()}
 function place(){
- [...$('cuts').children].forEach((e,i)=>{const s=G0.segs[i];e.style.left=s[0]/G0.d*100+'%';e.style.width=(s[1]-s[0])/G0.d*100+'%';[0,1].forEach(k=>{e.children[k].setAttribute('aria-valuenow',s[k].toFixed(1));e.children[k].setAttribute('aria-valuetext',fmt(s[k]))})});
+ [...$('cuts').children].forEach((e,i)=>{const s=G0.segs[i],D=fin?total():G0.d;e.style.left=(fin?off(i):s[0])/D*100+'%';e.style.width=(s[1]-s[0])/D*100+'%';[0,1].forEach(k=>{e.children[k].setAttribute('aria-valuenow',s[k].toFixed(1));e.children[k].setAttribute('aria-valuetext',fmt(s[k]))})});
  [...$('segs').querySelectorAll('.seg')].forEach((e,i)=>{const s=G0.segs[i];e.children[1].innerHTML=fmt(s[0])+' to '+fmt(s[1])+'<small>'+(s[1]-s[0]).toFixed(1)+' seconds</small>'});
- $('mo').innerHTML=G0.segs.map((s,i)=>`<span class="num" style="--c:${col[s[2]]};flex:${s[1]-s[0]} 1 0">${(s[1]-s[0]).toFixed(1)}s</span>`).join('')||'<p>Your finished clip</p>';
+ $('mo').innerHTML=G0.segs.map((s,i)=>`<span class="num" style="--c:${col[s[2]]};flex:${s[1]-s[0]} 1 0">${(s[1]-s[0]).toFixed(1)}s</span>`).join('')||'<p>Your finished clip</p>';if(fin)$('mo').innerHTML='<p>Finished clip, '+total().toFixed(1)+' seconds</p>';
  const n=G0.segs.length;$('merge').disabled=$('prev').disabled=!n;$('merge').textContent=n>1?'Merge into one video':'Save clip'}
-function paint(){$('hd').style.left=t/G0.d*100+'%';$('tm').textContent=fmt(t)+' / '+fmt(G0.d);$('pi').setAttribute('d',play?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');
- $('prev').textContent=pv>=0?'Exit preview':G0.segs.length>1?'Preview all':'Preview segment';$('bi').textContent=open===null?'Start segment (I)':'Started at '+fmt(open)}
+function paint(){const D=fin?total():G0.d,T=fin?clipT():t;$('hd').style.left=T/D*100+'%';$('tm').textContent=fmt(T)+' / '+fmt(D);$('pi').setAttribute('d',play?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');
+ $('prev').textContent=pv>=0&&!fin?'Exit preview':G0.segs.length>1?'Preview all':'Preview segment';$('bi').textContent=open===null?'Start segment (I)':'Started at '+fmt(open)}
 function pick(i){on=i;[$('cuts'),$('segs')].forEach(b=>[...b.children].forEach((e,k)=>e.classList.toggle('on',k===i)))}
 const seek=v=>{jump(clamp(v,0,G0.d));pv=-1;paint()};
 $('segs').onclick=e=>{const x=e.target.closest('[data-x]'),s=e.target.closest('[data-i]');if(x){G0.segs.splice(+x.dataset.x,1);on=0;pv=-1;render();paint()}else if(s){pick(+s.dataset.i);seek(G0.segs[on][0])}};
 let drag=null;const tl=$('tl'),at=e=>{const r=tl.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width,0,1)*G0.d};
 const trim=(i,k,v)=>{const s=G0.segs[i];s[k]=k?clamp(v,s[0]+.5,G0.d):clamp(v,0,s[1]-.5);place();seek(s[k])};
-tl.onpointerdown=e=>{const h=e.target.closest('i'),c=e.target.closest('.cut');if(c)pick(+c.dataset.i);drag={h:h?+h.dataset.e:-1,was:play};play=false;tl.setPointerCapture(e.pointerId);if(!h)seek(at(e))};
-tl.onpointermove=e=>{if(drag)drag.h<0?seek(at(e)):trim(on,drag.h,at(e))};
+tl.onpointerdown=e=>{if(fin){drag={h:-2,was:play};play=false;tl.setPointerCapture(e.pointerId);seekClip(at(e)/G0.d*total());return}const h=e.target.closest('i'),c=e.target.closest('.cut');if(c)pick(+c.dataset.i);drag={h:h?+h.dataset.e:-1,was:play};play=false;tl.setPointerCapture(e.pointerId);if(!h)seek(at(e))};
+tl.onpointermove=e=>{if(drag)drag.h===-2?seekClip(at(e)/G0.d*total()):drag.h<0?seek(at(e)):trim(on,drag.h,at(e))};
 tl.onpointerup=tl.onpointercancel=()=>{if(drag){play=drag.was;drag=null;paint()}};
 tl.onkeydown=e=>{const h=e.target.closest('i'),d={ArrowLeft:-.5,ArrowRight:.5}[e.key];if(h&&d){e.preventDefault();e.stopPropagation();const i=+h.parentNode.dataset.i;pick(i);trim(i,+h.dataset.e,G0.segs[i][+h.dataset.e]+d)}};
 const toggle=()=>{play=!play;paint()};$('play').onclick=toggle;$('scr').onclick=e=>{if(!e.target.closest('.done'))toggle()};
 $('bi').onclick=()=>{open=t;paint()};
 $('bo').onclick=()=>{let a=open===null?Math.max(0,t-4):open,b=t;if(b<a)[a,b]=[b,a];if(b-a<.5)b=Math.min(G0.d,a+.5);if(G0.segs.length<5){const used=G0.segs.map(s=>s[2]);G0.segs.push([a,b,[0,1,2,3,4].find(k=>!used.includes(k))]);on=G0.segs.length-1}open=null;render();paint()};
 $('prev').onclick=()=>{if(pv>=0)pv=-1;else{pv=0;jump(G0.segs[0][0]);pick(0);play=true}paint()};
-$('merge').onclick=()=>{play=false;pv=-1;$('dh').textContent='Your '+total().toFixed(1)+' second clip is ready';$('done').classList.add('on');paint();$('again').focus({preventScroll:true})};
-$('again').onclick=()=>{$('done').classList.remove('on');play=!still;paint()};
+const card=(h,p,w)=>{play=false;$('dh').textContent=h;$('dp').textContent=p;$('watch').textContent=w;$('done').classList.add('on');lock();paint();$('watch').focus({preventScroll:true})};
+/* Editing controls rest while the finished clip or its card is up */
+const lock=()=>{const c=$('done').classList.contains('on');win.querySelector('.edit').inert=$('games').inert=c||fin;win.querySelector('.ctl').inert=c;$('back').hidden=!fin;$('bi').hidden=$('bo').hidden=fin;win.classList.toggle('fin',fin);$('fn').textContent=fin?'Your finished clip':G0.f;$('meta').textContent=G0.g+'  /  '+(fin?total().toFixed(1)+' seconds':G0.m)};
+const show=()=>{const r=$('scr').getBoundingClientRect();if(r.top<90||r.bottom>innerHeight)$('scr').scrollIntoView({block:'center',behavior:still?'auto':'smooth'})};
+$('merge').onclick=()=>{pv=-1;open=null;card('Your '+total().toFixed(1)+' second clip is ready',"In Reel, this saves next to your recording. The original doesn't change.",'Watch the clip');show()};
+$('watch').onclick=()=>{fin=true;pv=0;jump(G0.segs[0][0]);$('done').classList.remove('on');play=true;lock();place();paint();$('back').focus({preventScroll:true})};
+$('again').onclick=$('back').onclick=()=>{fin=false;pv=-1;$('done').classList.remove('on');lock();jump(G0.segs[0][0]);play=!still;render();pick(0);paint();$('merge').focus({preventScroll:true})};
 win.addEventListener('pointerdown',e=>{if(!e.target.closest('button,i'))win.focus({preventScroll:true})});
-win.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='i')$('bi').click();else if(k==='o')$('bo').click();else if(k===' '&&!e.target.closest('button')){e.preventDefault();toggle()}});
+win.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||$('done').classList.contains('on'))return;const k=e.key.toLowerCase();if(k==='i'){if(!fin)$('bi').click()}else if(k==='o'){if(!fin)$('bo').click()}else if(k===' '&&!e.target.closest('button')){e.preventDefault();toggle()}});
 new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(win);
 render();paint();
 
@@ -324,7 +336,7 @@ function goal(){if(still)return 1;const r=cutter.getBoundingClientRect();return 
 
 /* One loop drives everything, and idles when nothing moves */
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- film();if(play&&vis&&!drag){if(pv>=0){if(t>=G0.segs[pv][1]){pv=(pv+1)%G0.segs.length;jump(G0.segs[pv][0]);pick(pv)}}else if(t>=G0.d-.06)jump(0);paint()}
+ film();if(play&&vis&&!drag){if(pv>=0){if(t>=G0.segs[pv][1]-(fin&&G0.segs[pv][1]>G0.d-.06?.06:0)){if(fin&&pv===G0.segs.length-1)card('That\'s your finished clip','Only the parts you kept, joined together.','Watch again');else{pv=(pv+1)%G0.segs.length;jump(G0.segs[pv][0]);if(!fin)pick(pv)}}}else if(t>=G0.d-.06)jump(0);paint()}
  const g=goal();if(Math.abs(g-cur)>.0004){cur+=(g-cur)*(1-Math.exp(-dt*11));cutAt(cur)}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
